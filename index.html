@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wylqiss Memories — 2026</title>
+  <meta name="description" content="Wylqiss memories of 2026 — a story for you, to welcome 2027.">
+  <meta name="theme-color" content="#111014">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Decorative artwork, reused across the slides -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="sprig" viewBox="0 0 64 64">
+      <path class="sprig__stem" d="M4 60C16 46 30 30 50 14"/>
+      <g class="sprig__leaf">
+        <path d="M0 0C3-7 11-9 16-4 11 1 4 2 0 0Z" transform="translate(11 52) rotate(-88)"/>
+        <path d="M0 0C3-7 11-9 16-4 11 1 4 2 0 0Z" transform="translate(15 47) rotate(12)"/>
+        <path d="M0 0C3-7 11-9 16-4 11 1 4 2 0 0Z" transform="translate(23 38) rotate(-92) scale(.9)"/>
+        <path d="M0 0C3-7 11-9 16-4 11 1 4 2 0 0Z" transform="translate(28 33) rotate(8) scale(.9)"/>
+        <path d="M0 0C3-7 11-9 16-4 11 1 4 2 0 0Z" transform="translate(36 25) rotate(-96) scale(.72)"/>
+        <path d="M0 0C3-7 11-9 16-4 11 1 4 2 0 0Z" transform="translate(40 22) rotate(4) scale(.72)"/>
+      </g>
+      <g class="sprig__bloom" transform="translate(52 12)">
+        <ellipse cy="-5" rx="3.3" ry="5"/>
+        <ellipse cy="-5" rx="3.3" ry="5" transform="rotate(72)"/>
+        <ellipse cy="-5" rx="3.3" ry="5" transform="rotate(144)"/>
+        <ellipse cy="-5" rx="3.3" ry="5" transform="rotate(216)"/>
+        <ellipse cy="-5" rx="3.3" ry="5" transform="rotate(288)"/>
+        <circle class="sprig__heart" r="2.1"/>
+      </g>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 24 24">
+      <path d="M12 21s-7.5-4.6-9.6-9.4C.9 8.100 2.700 4.500 6.300 4.500c2.200 0 3.900 1.200 5.700 3.400 1.800-2.200 3.500-3.400 5.700-3.400 3.600 0 5.400 3.600 3.900 7.100C19.500 16.400 12 21 12 21z"/>
+    </symbol>
+  </svg>
+
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <main class="story" id="story" aria-label="Our Little Memories 2026">
+
+    <!-- Opening screen -->
+    <section class="loader" id="loader" aria-label="Opening">
+      <p class="eyebrow" id="loaderEyebrow"></p>
+      <h1 class="loader__title" id="loaderTitle"></h1>
+      <div class="loader__bar" id="loaderBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading">
+        <span id="loaderFill"></span>
+      </div>
+      <p class="loader__pct" id="loaderPct">0%</p>
+      <button class="btn btn--solid loader__start" id="startBtn" type="button" hidden></button>
+      <p class="loader__hint" id="loaderHint"></p>
+    </section>
+
+    <!-- Story progress -->
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="story-header">
+      <span class="avatar" data-photo><img id="avatar" alt=""></span>
+      <div class="identity">
+        <span class="identity__name" id="identityName"></span>
+        <i class="identity__line" aria-hidden="true"></i>
+      </div>
+      <button class="music" id="musicBtn" type="button" aria-label="Unmute music" aria-pressed="false">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </header>
+
+    <!-- Slides -->
+    <div class="slides" id="slides">
+
+      <!-- 01 · A little question -->
+      <section class="slide quiz" data-slide="quiz" aria-labelledby="quizQuestion">
+        <div class="quiz__card" data-reveal style="--i:0">
+          <svg class="sprig sprig--tl" aria-hidden="true"><use href="#sprig"/></svg>
+          <p class="eyebrow eyebrow--ink" id="quizEyebrow"></p>
+          <h2 class="quiz__question" id="quizQuestion"></h2>
+          <svg class="sprig sprig--br" aria-hidden="true"><use href="#sprig"/></svg>
+        </div>
+        <div class="quiz__options" id="quizOptions" data-reveal style="--i:2"></div>
+        <p class="quiz__feedback" id="quizFeedback" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- 02 · How it all started -->
+      <section class="slide start" data-slide="start" aria-labelledby="startHeading">
+        <p class="eyebrow" id="startEyebrow" data-reveal style="--i:0"></p>
+        <h2 class="heading" id="startHeading" data-reveal style="--i:1"></h2>
+        <div class="start__date" data-reveal style="--i:2">
+          <span class="start__day" id="startDay"></span>
+          <span class="start__month">
+            <b id="startMonth"></b>
+            <i id="startYear"></i>
+          </span>
+        </div>
+        <figure class="start__photo" id="startPhotoWrap" data-reveal style="--i:3">
+          <span class="tape" aria-hidden="true"></span>
+          <span class="start__photo-img" data-photo><img id="startPhoto" alt=""></span>
+          <svg class="sprig sprig--br" aria-hidden="true"><use href="#sprig"/></svg>
+        </figure>
+        <i class="rule" aria-hidden="true" data-reveal style="--i:4"></i>
+        <p class="start__story" id="startStory" data-reveal style="--i:5"></p>
+      </section>
+
+      <!-- 03 · Our little moments -->
+      <section class="slide moments" data-slide="moments" aria-labelledby="momentsHeading">
+        <p class="eyebrow" id="momentsEyebrow" data-reveal style="--i:0"></p>
+        <h2 class="heading heading--center" id="momentsHeading" data-reveal style="--i:1"></h2>
+        <div class="deck" id="deck" data-reveal style="--i:2"></div>
+        <div class="deck__controls" data-reveal style="--i:4">
+          <button class="deck__arrow" id="deckPrev" type="button" aria-label="Previous photo">&#8592;</button>
+          <span class="deck__count" id="deckCount" aria-live="polite"></span>
+          <button class="deck__arrow" id="deckNext" type="button" aria-label="Next photo">&#8594;</button>
+        </div>
+      </section>
+
+      <!-- 04 · Little things about us -->
+      <section class="slide stats" data-slide="stats" aria-labelledby="statsHeading">
+        <p class="eyebrow" id="statsEyebrow" data-reveal style="--i:0"></p>
+        <h2 class="heading" id="statsHeading" data-reveal style="--i:1"></h2>
+        <div class="stat-hero" data-reveal style="--i:2">
+          <span class="stat-hero__num" id="statHeroNum" data-count></span>
+          <span class="stat-hero__label" id="statHeroLabel"></span>
+        </div>
+        <i class="rule rule--heart" aria-hidden="true" data-reveal style="--i:3"><svg><use href="#heart"/></svg></i>
+        <div class="stat-row" id="statRow" data-reveal style="--i:4"></div>
+        <i class="rule" aria-hidden="true" data-reveal style="--i:5"></i>
+        <div class="stat-date" data-reveal style="--i:6">
+          <span class="eyebrow" id="statDateLabel"></span>
+          <span class="stat-date__value" id="statDateValue"></span>
+        </div>
+      </section>
+
+      <!-- 05 · Our 2026 timeline -->
+      <section class="slide timeline" data-slide="timeline" aria-labelledby="timelineHeading">
+        <p class="eyebrow" id="timelineEyebrow" data-reveal style="--i:0"></p>
+        <h2 class="heading" id="timelineHeading" data-reveal style="--i:1"></h2>
+        <ol class="timeline__list" id="timelineList" tabindex="0" aria-label="Timeline, scroll to read"></ol>
+      </section>
+
+      <!-- 06 · Things I want to tell you -->
+      <section class="slide letter" data-slide="letter" id="letterSlide" aria-labelledby="letterHeading">
+        <div class="letter__intro">
+          <p class="eyebrow" id="letterEyebrow" data-reveal style="--i:0"></p>
+          <h2 class="heading heading--center" id="letterHeading" data-reveal style="--i:1"></h2>
+          <button class="envelope" id="envelope" type="button" data-reveal style="--i:2">
+            <span class="envelope__back"></span>
+            <span class="envelope__paper"></span>
+            <span class="envelope__front"></span>
+            <span class="envelope__flap"></span>
+            <span class="envelope__seal"><svg aria-hidden="true"><use href="#heart"/></svg></span>
+            <span class="sr-only" id="envelopeLabel"></span>
+          </button>
+          <p class="letter__hint" id="letterHint" data-reveal style="--i:4"></p>
+        </div>
+        <article class="sheet" id="sheet" aria-hidden="true">
+          <svg class="sprig sprig--tr" aria-hidden="true"><use href="#sprig"/></svg>
+          <h3 class="sheet__greeting" id="sheetGreeting"></h3>
+          <p class="sheet__body" id="sheetBody"></p>
+          <p class="sheet__sign" id="sheetSign"></p>
+        </article>
+      </section>
+
+      <!-- 07 · Our favorite photo -->
+      <section class="slide favorite" data-slide="favorite" aria-labelledby="favoriteHeading">
+        <p class="eyebrow" id="favoriteEyebrow" data-reveal style="--i:0"></p>
+        <h2 class="sr-only" id="favoriteHeading"></h2>
+        <figure class="frame" data-reveal style="--i:1">
+          <span class="tape" aria-hidden="true"></span>
+          <span class="frame__img" data-photo><img id="favoritePhoto" alt=""></span>
+          <svg class="sprig sprig--tl" aria-hidden="true"><use href="#sprig"/></svg>
+          <svg class="sprig sprig--br" aria-hidden="true"><use href="#sprig"/></svg>
+          <figcaption>
+            <span class="frame__date" id="favoriteDate"></span>
+            <span class="frame__caption" id="favoriteCaption"></span>
+          </figcaption>
+        </figure>
+        <p class="favorite__message" id="favoriteMessage" data-reveal style="--i:3"></p>
+      </section>
+
+      <!-- 08 · Welcome 2027 -->
+      <section class="slide newyear" data-slide="newyear" aria-labelledby="newyearHeading">
+        <div class="celebration" id="celebration" aria-hidden="true"></div>
+        <p class="eyebrow" id="newyearEyebrow" data-reveal style="--i:0"></p>
+        <h2 class="newyear__heading" id="newyearHeading" data-reveal style="--i:1">
+          <span id="newyearTitle"></span>
+          <b id="newyearYear"></b>
+        </h2>
+        <figure class="arch" data-reveal style="--i:2">
+          <span class="arch__img" data-photo><img id="newyearPhoto" alt=""></span>
+        </figure>
+        <p class="newyear__message" id="newyearMessage" data-reveal style="--i:3"></p>
+        <button class="btn btn--solid" id="replayBtn" type="button" data-reveal style="--i:4"></button>
+      </section>
+
+    </div>
+
+    <!-- Story navigation -->
+    <nav class="story-nav" aria-label="Story navigation">
+      <button class="btn btn--ghost" id="prevBtn" type="button">Back</button>
+      <span class="story-nav__count" id="slideCount" aria-live="polite"></span>
+      <button class="btn btn--outline" id="nextBtn" type="button">Next</button>
+    </nav>
+
+    <audio id="bgm" loop preload="auto"></audio>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
